@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import LayoutBasico from '../../layouts/LayoutBasico.astro';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+    const projetos = await getCollection("projetos")
+
+    return projetos.map((projeto) => {
+        return {
+            params: {id: projeto.id},
+            props: {projeto}
+        }
+    })
+}
+
+const { projeto } = Astro.props
+const { Content } = await render(projeto)
+---
+
+<LayoutBasico>
+    <div class="conteudo">
+        <Content />
+    </div>
+</LayoutBasico>

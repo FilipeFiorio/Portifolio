@@ -1,0 +1,18 @@
+---
+import { getCollection } from "astro:content";
+import ProjetoCard from "../../components/ProjetoCard.astro";
+import LayoutBasico from "../../layouts/LayoutBasico.astro";
+
+const projetos = await getCollection('projetos')
+---
+
+<LayoutBasico>
+	<div class="conteudo">
+		<h2>Projetos</h2>
+		{projetos.map(projeto => <ProjetoCard projeto = {projeto} />)}
+		{projetos.length < 1 && (
+			<p>Sem projetos para mostrar</p>
+		)}
+	</div>
+</LayoutBasico> 
+

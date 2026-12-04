@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  projeto: CollectionEntry<"projetos">;
+}
+
+const { projeto } = Astro.props;
+---
+
+<div class="projeto-card">
+  <p class="projeto-nome">{projeto.data.titulo}</p>
+  <p class="projeto-tecnologias"> {projeto.data.tecnologias.join(", ")}</p>
+  <p class="projeto-descricao"> {projeto.data.descricao}</p>
+  {projeto.data.repositorio && (
+    <a target="_blank" href={projeto.data.repositorio}>
+      Acessar Projeto
+    </a>
+    <a href={`/projetos/${projeto.id}`}>Saiba mais</a>
+  )}
+</div>
+
+<style>
+  h2 {
+    padding-right: 10px;
+    border-right: 8px solid #ebe5f2;
+    border-bottom: 8px solid #f9f6fc;
+    margin-bottom: 40px;
+    text-align: right;
+  }
+
+  .projeto-card {
+    background-color: #f9f6fc;
+    padding: 16px 20px;
+    margin: 20px auto;
+    box-shadow: 8px 8px 0 #ebe5f2;
+  }
+
+  .projeto-nome {
+    font-size: 1.4em;
+    font-weight: bold;
+    margin: 0;
+  }
+
+  .projeto-descricao {
+    font-size: 1em;
+  }
+
+  .projeto-Tecnologias {
+    margin: 0;
+  }
+</style>

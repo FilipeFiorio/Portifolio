@@ -4,6 +4,7 @@ descricao: "Mundo explorável de uma vila medieval em Three.js, com cenário mon
 data: 2026-11-16
 tecnologias: ["Three.js", "Vite", "JavaScript"]
 repositorio: "https://github.com/gustavoMastelaro/Medieval-Village"
+imagem: ""
 ---
 
 ## Sobre

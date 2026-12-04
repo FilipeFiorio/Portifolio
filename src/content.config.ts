@@ -9,7 +9,8 @@ const projetos = defineCollection({
         descricao: z.string(),
         data: z.date(),
         repositorio: z.string(),
-        tecnologias: z.array(z.string())
+        tecnologias: z.array(z.string()),
+        imagem: z.string().optional()
     })
 })
 

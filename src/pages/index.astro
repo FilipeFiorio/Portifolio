@@ -1,38 +1,303 @@
 ---
-import LayoutBasico from "../layouts/LayoutBasico.astro"; 
+import LayoutBasico from "../layouts/LayoutBasico.astro";
+import { getCollection } from "astro:content";
+import ProjetoCard from "../components/ProjetoCard.astro";
+
+const projetos = await getCollection("projetos");
+
+const categorias = [
+  {
+    titulo: "Linguagens",
+    itens: ["C", "C++", "Java", "Python", "JavaScript", "PHP"],
+  },
+  {
+    titulo: "Web",
+    itens: ["HTML", "CSS", "Node.js", "Laravel", "Astro"],
+  },
+  {
+    titulo: "Bibliotecas e frameworks",
+    itens: ["raylib", "Three.js"],
+  },
+  {
+    titulo: "Dados e IA/ML",
+    itens: ["openCV", "YOLO", "scikit-learn", "pandas"]
+  },
+  {
+    titulo: "Bancos de dados",
+    itens: ["MySQL", "MariaDB"],
+  },
+  {
+    titulo: "Ferramentas e sistemas",
+    itens: ["Linux", "Git", "GitHub"],
+  },
+];
 ---
 
-
 <LayoutBasico>
-  <div class="conteudo">
-	<h2>Inicial</h2>
-    <p>
-      Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatibus
-      iusto, iste inventore perferendis distinctio laboriosam ut cupiditate
-      possimus. Reiciendis eligendi quidem consectetur ratione suscipit saepe
-      voluptate autem debitis cumque dolorum?
-    </p>
-	<a href="/projetos">Confira meu projetos</a>
-  </div>
+  <section id="inicio" class="conteudo hero">
+    <div>
+      <p class="saudacao">Olá, eu sou</p>
+      <h1>Filipe Fiorio</h1>
+      <p class="descricao">
+        Estudante de Ciência da Computação no IFSP, com foco em desenvolvimento
+        de software, programação de sistemas e computação gráfica. Gosto de
+        construir as coisas do zero para entender como funcionam, de emuladores
+        a aplicações web.
+      </p>
+      <div class="acoes">
+        <a class="botao-principal" href="#projetos">
+          Conhecer projetos
+        </a>
+        <a class="botao-secundario" href="#contato">
+          Entrar em contato
+        </a>
+        <a class="botao-secundario" href="">Currículo</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="conteudo secao">
+    <div class="cabecalho-secao">
+      <p class="rotulo">Perfil</p>
+      <h2>Sobre mim</h2>
+    </div>
+    <div class="sobre-grid">
+      <p class="destaque">
+        Aprendo construindo: de um emulador de Game Boy a um jogo em C puro.
+      </p>
+      <div>
+        <p>
+          Sou graduando em Ciência da Computação e tenho interesse por
+          programação de sistemas, arquitetura de computadores e computação
+          gráfica, sem deixar de lado o desenvolvimento web e o trabalho em
+          equipe.
+        </p>
+        <p>
+          Neste portfólio reúno projetos em que pratiquei programação,
+          estruturas de dados, visão computacional e organização de código.
+        </p>
+        <p>Atualmente estou desenvolvendo meu TCC: um emulador de Game Boy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ferramentas" class="conteudo secao">
+    <div class="cabecalho-secao">
+      <p class="rotulo">Conhecimentos</p>
+      <h2>Ferramentas</h2>
+    </div>
+    <div class="categorias">
+      {categorias.map((categoria) => (
+        <div class="categoria">
+          <h3>{categoria.titulo}</h3>
+          <ul class="lista-ferramentas" aria-label={categoria.titulo}>
+            {categoria.itens.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="projetos" class="conteudo secao">
+    <div class="cabecalho-secao projetos-cabecalho">
+      <div>
+        <p class="rotulo">Portfólio</p>
+        <h2>Projetos em destaque</h2>
+      </div>
+      <a href="/projetos">Ver todos</a>
+    </div>
+    <div class="projetos-grid">
+      {projetos.map((projeto) => (
+        <ProjetoCard projeto={projeto} />
+      ))}
+    </div>
+    {projetos.length < 1 && <p>Sem projetos para mostrar</p>}
+  </section>
+
+  <section id="contato" class="conteudo secao contato">
+    <p class="rotulo">Contato</p>
+    <h2>Vamos conversar?</h2>
+    <p>Conheça meu trabalho no GitHub ou fale comigo pelo LinkedIn.</p>
+    <div class="acoes-contato">
+      <a
+        class="botao-principal"
+        href="https://github.com/FilipeFiorio"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Acessar GitHub
+      </a>
+      <a
+        class="botao-secundario"
+        href="https://www.linkedin.com/in/filipe-fiorio-472123302/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LinkedIn
+      </a>
+    </div>
+  </section>
 </LayoutBasico>
 
 <style>
-	.conteudo {
-		text-align: center;
-	}
+  .hero {
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    margin-top: 24px;
+  }
 
-	a {
-		display: inline-block;
-		background-color: #7a49c5;
-		color: #ffffff;
-		padding: 6px 10px;
-		border-radius: 2px;
-		text-decoration: none;
-		margin-top: 20px;
-	}
+  .hero > div {
+    max-width: 720px;
+  }
 
-	a:hover {
-		background-color: #965ee9;
-	}
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1.1;
+    margin: 8px 0 16px;
+  }
+
+  .saudacao,
+  .rotulo {
+    color: #7a49c5;
+    font-weight: 600;
+  }
+
+  .descricao {
+    max-width: 620px;
+  }
+
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .acoes-contato {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .botao-principal,
+  .botao-secundario {
+    display: inline-block;
+    padding: 10px 16px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .botao-principal {
+    background-color: #7a49c5;
+    color: #ffffff;
+  }
+
+  .botao-principal:hover,
+  .botao-secundario:hover {
+    background-color: #965ee9;
+    color: #ffffff;
+  }
+
+  .botao-secundario {
+    border: 1px solid #d8c9e8;
+    color: #7a49c5;
+  }
+
+  .secao {
+    scroll-margin-top: 90px;
+  }
+
+  .cabecalho-secao {
+    margin-bottom: 20px;
+  }
+
+  .cabecalho-secao h2,
+  .contato h2 {
+    margin: 0;
+  }
+
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 32px;
+  }
+
+  .sobre-grid p {
+    margin-top: 0;
+  }
+
+  .destaque {
+    font-size: 1.35rem;
+    line-height: 1.5;
+  }
+
+  .categorias {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
+  }
+
+  .categoria h3 {
+    margin: 0 0 8px;
+    font-size: 1em;
+    color: #7a49c5;
+  }
+
+  .lista-ferramentas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lista-ferramentas li {
+    border: 1px solid #e5e0e9;
+    padding: 5px 9px;
+    font-size: 0.95rem;
+  }
+
+  .projetos-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .projetos-cabecalho > a {
+    color: #7a49c5;
+  }
+
+  .projetos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .contato {
+    border-top: 1px solid #e5e0e9;
+    padding-top: 24px;
+    margin-bottom: 60px;
+  }
+
+  @media (max-width: 700px) {
+    .hero {
+      min-height: 300px;
+    }
+
+    .sobre-grid,
+    .categorias,
+    .projetos-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .projetos-cabecalho {
+      align-items: flex-start;
+    }
+  }
 </style>
-

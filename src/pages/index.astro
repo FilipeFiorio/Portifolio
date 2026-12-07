@@ -157,11 +157,12 @@ const categorias = [
     font-size: clamp(2.5rem, 6vw, 4rem);
     line-height: 1.1;
     margin: 8px 0 16px;
+    color: #82AAFF;
   }
 
   .saudacao,
   .rotulo {
-    color: #7a49c5;
+    color: #7FDBCA;
     font-weight: 600;
   }
 
@@ -192,19 +193,25 @@ const categorias = [
   }
 
   .botao-principal {
-    background-color: #7a49c5;
-    color: #ffffff;
+    background-color: #82AAFF;
+    color: #011627;
   }
 
-  .botao-principal:hover,
+  .botao-principal:hover {
+    background-color: #82AAFF;
+    color: #011627;
+    filter: brightness(1.08);
+  }
+
   .botao-secundario:hover {
-    background-color: #965ee9;
-    color: #ffffff;
+    background-color: #7FDBCA;
+    color: #011627;
   }
 
   .botao-secundario {
-    border: 1px solid #d8c9e8;
-    color: #7a49c5;
+    border: 1px solid #7FDBCA;
+    background-color: #0B2942;
+    color: #7FDBCA;
   }
 
   .secao {
@@ -244,7 +251,7 @@ const categorias = [
   .categoria h3 {
     margin: 0 0 8px;
     font-size: 1em;
-    color: #7a49c5;
+    color: #82AAFF;
   }
 
   .lista-ferramentas {
@@ -257,7 +264,8 @@ const categorias = [
   }
 
   .lista-ferramentas li {
-    border: 1px solid #e5e0e9;
+    border: 1px solid #1D3B53;
+    background-color: #0B2942;
     padding: 5px 9px;
     font-size: 0.95rem;
   }
@@ -270,7 +278,13 @@ const categorias = [
   }
 
   .projetos-cabecalho > a {
-    color: #7a49c5;
+    color: #82AAFF;
+    text-decoration: none;
+  }
+
+  .projetos-cabecalho > a:hover {
+    color: #82AAFF;
+    filter: brightness(1.08);
   }
 
   .projetos-grid {
@@ -280,7 +294,7 @@ const categorias = [
   }
 
   .contato {
-    border-top: 1px solid #e5e0e9;
+    border-top: 1px solid #1D3B53;
     padding-top: 24px;
     margin-bottom: 60px;
   }

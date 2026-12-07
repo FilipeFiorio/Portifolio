@@ -45,12 +45,21 @@ const { projeto } = Astro.props;
 
 <style>
   .projeto-card {
-    border: 1px solid #e5e0e9;
+    background-color: #0B2942;
+    border: 1px solid #1D3B53;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+
+  .projeto-card:hover {
+    border-color: #82AAFF;
+    transform: translateY(-2px);
   }
 
   .projeto-imagem {
     aspect-ratio: 16 / 9;
-    background-color: #f3f1f5;
+    background-color: #01111F;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -63,7 +72,7 @@ const { projeto } = Astro.props;
   }
 
   .projeto-imagem span {
-    color: #666;
+    color: #D6DEEB;
   }
 
   .projeto-conteudo {
@@ -73,6 +82,7 @@ const { projeto } = Astro.props;
   .projeto-nome {
     font-size: 1.25em;
     margin: 0;
+    color: #82AAFF;
   }
 
   .projeto-descricao {
@@ -89,7 +99,10 @@ const { projeto } = Astro.props;
   }
 
   .projeto-tags li {
-    border: 1px solid #e5e0e9;
+    border: 1px solid #1D3B53;
+    background-color: #011627;
+    color: #D6DEEB;
+    border-radius: 3px;
     padding: 3px 7px;
     font-size: 0.8em;
   }
@@ -97,12 +110,14 @@ const { projeto } = Astro.props;
   a {
     margin: 5px;
     display: inline-block;
-    color: #7a49c5;
+    color: #7FDBCA;
     text-decoration: none;
-    border-bottom: 1px solid #7a49c5;
+    border-bottom: 1px solid #7FDBCA;
   }
 
   a:hover {
-    color: #965ee9;
+    color: #7FDBCA;
+    border-bottom-color: #7FDBCA;
+    filter: brightness(1.08);
   }
 </style>

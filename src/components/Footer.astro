@@ -1,0 +1,16 @@
+---
+import { perfil } from "../data/portfolio";
+---
+
+<footer class="rodape" id="contato" aria-labelledby="titulo-contato">
+  <div class="contato">
+    <h2 id="titulo-contato">Contato</h2>
+    <address>
+      <ul class="links" role="list">
+        <li><a target="_blank" href={`mailto:${perfil.email}`}>{perfil.email}</a></li>
+        <li><a target="_blank" href={perfil.linkedin}>LinkedIn</a></li>
+        <li><a target="_blank" href={perfil.github}>GitHub</a></li>
+      </ul>
+    </address>
+  </div>
+</footer>

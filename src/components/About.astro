@@ -1,0 +1,11 @@
+---
+import { perfil } from "../data/portfolio";
+---
+
+<section class="secao" id="sobre" aria-labelledby="titulo-sobre">
+  <h2 id="titulo-sobre">Sobre</h2>
+  <p>{perfil.sobre}</p>
+  <ul class="tecnologias" role="list" aria-label="Tecnologias">
+    {perfil.tecnologias.map((tecnologia) => <li>{tecnologia}</li>)}
+  </ul>
+</section>

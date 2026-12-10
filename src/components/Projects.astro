@@ -1,0 +1,11 @@
+---
+import { projetos } from "../data/portfolio";
+import ProjectItem from "./ProjectItem.astro";
+---
+
+<section class="secao" id="projetos" aria-labelledby="titulo-projetos">
+  <h2 id="titulo-projetos">Projetos</h2>
+  <ul class="projetos" role="list">
+    {projetos.map((projeto) => <ProjectItem projeto={projeto} />)}
+  </ul>
+</section>

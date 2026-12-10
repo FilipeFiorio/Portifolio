@@ -1,0 +1,23 @@
+---
+import type { Projeto } from "../data/portfolio";
+
+interface Props {
+  projeto: Projeto;
+}
+
+const { projeto } = Astro.props;
+---
+
+<li class:list={["projeto", { "projeto-destaque": projeto.destaque }]}>
+  <article>
+    {projeto.destaque && <p class="destaque">{projeto.destaque}</p>}
+    <h3>{projeto.titulo}</h3>
+    <p>{projeto.descricao}</p>
+    <ul class="tecnologias" role="list" aria-label="Tecnologias do projeto">
+      {projeto.tecnologias.map((tecnologia) => <li>{tecnologia}</li>)}
+    </ul>
+    <a class="link-projeto" href={projeto.link} target="_blank" aria-label={`${projeto.rotuloLink}: ${projeto.titulo}`}>
+      {projeto.rotuloLink}
+    </a>
+  </article>
+</li>

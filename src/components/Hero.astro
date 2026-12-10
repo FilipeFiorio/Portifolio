@@ -1,0 +1,16 @@
+---
+import { perfil } from "../data/portfolio";
+
+const curriculoUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${perfil.curriculo}`;
+---
+
+<section class="apresentacao" id="inicio" aria-labelledby="titulo-inicio">
+  <h1 id="titulo-inicio">{perfil.nome}</h1>
+  <p class="formacao">{perfil.formacao}</p>
+  <p class="resumo">{perfil.resumo}</p>
+  <ul class="links acoes" role="list">
+    <li><a class="botao botao-principal" href="#projetos">Projetos</a></li>
+    <li><a class="botao botao-secundario" href={perfil.github} target="_blank">GitHub</a></li>
+    <li><a href={curriculoUrl} target="_blank">Currículo (PDF)</a></li>
+  </ul>
+</section>

@@ -19,7 +19,6 @@ Instituto Federal de Educação, Ciência e Tecnologia de São Paulo (IFSP) – 
 - **Web:** Jakarta EE, Apache Tomcat, Astro e Laravel (em aprendizado)
 - **Banco de dados:** MariaDB, SQL e modelagem de dados
 - **Ferramentas e sistemas:** Git, GitHub, Linux (Fedora), Windows, GCC e GNU Make
-- **Redes:** IPv6, VLANs, roteamento dinâmico e Cisco Packet Tracer
 
 ## Projetos
 
@@ -37,9 +36,10 @@ Instituto Federal de Educação, Ciência e Tecnologia de São Paulo (IFSP) – 
 
 ## Experiência
 
-[Adicionar experiência profissional, estágio ou atividade acadêmica relevante, se houver.]
+- 4° Lugar Hackathon Connect 6.0 - Desenvolvimento de um API para apoiar o comércio local.
+- Participação Hackathon Connect 7.0 - Utilização de machine learning para o controle de estoque.
 
 ## Idiomas
 
 - Português: nativo
-- Inglês: [avançado, a confirmar]
+- Inglês: avançado
